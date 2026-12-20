@@ -1,5 +1,7 @@
 # MooTDX 库使用说明
 
+> **⚠️ 行情取数修复（2026-12）**：2026-07 起通达信 7709"标准协议"的行情类命令（bars / quotes / transaction）静默返回空壳（列表、财务类不受影响），本库 `Quotes.quotes()` / `Quotes.bars()` 因此失效，换服务器无效。完整诊断见 [docs/tdx-degradation-diagnosis.md](docs/tdx-degradation-diagnosis.md)；根目录新增 `fetch_quote.py`（基于 easy_tdx 的 MAC 协议取数）：`python fetch_quote.py 601003`。
+
 ## 1. 库简介
 
 MooTDX 是一个用于获取通达信行情数据的 Python 库，支持实时行情、历史数据、财务信息等多种数据类型的获取和分析。
